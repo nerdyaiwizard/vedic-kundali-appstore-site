@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vedic Kundli Privacy Policy</title>
+  <link rel="canonical" href="https://nerdyaiwizard.github.io/vedic-kundali-appstore-site/privacy.html">
+  <meta name="description" content="Privacy Policy for Vedic Kundli: birth details sent to the calculation server, optional anonymized AI audit sent to OpenAI, on-device charts, Apple purchases, no ads or tracking.">
+  <meta property="og:title" content="Vedic Kundli Privacy Policy">
+  <meta property="og:type" content="website">
   <style>
     :root {
       color-scheme: light;
@@ -58,36 +62,46 @@
     <section class="hero">
       <div class="eyebrow">Privacy Policy</div>
       <h1>How Vedic Kundli handles chart inputs.</h1>
-      <p>Last updated: December 4, 2026</p>
-      <p>Vedic Kundli sends the birth details you enter to its calculation service so it can return the chart you requested. That service does not keep a chart account or a chart history. Recent charts are stored on your device, and you can delete them in Settings.</p>
+      <p class="muted">Last updated: 16 December 2026</p>
+      <p>Vedic Kundli sends the birth details you enter to its calculation server so it can compute and return the chart you requested. That server does not keep a user account, profile, or chart history. Recent charts are stored only on your device. You can delete them with Clear All on the History tab or in Settings.</p>
+      <p>Terms of use for the app and for in-app purchases are Apple's standard Licensed Application End User License Agreement: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a>. There is no separate Vedic Kundli terms page.</p>
     </section>
 
     <section class="card">
-      <h2>Data used for calculation</h2>
+      <h2>Birth details sent to the calculation server</h2>
+      <p>When you calculate a chart, match two charts, or request a daily panchang for a saved chart, the app sends:</p>
       <ul>
-        <li>Birth date</li>
-        <li>Birth time</li>
-        <li>Timezone</li>
-        <li>Place label</li>
-        <li>Latitude and longitude of the birth place you select</li>
+        <li>Birth date and birth time</li>
+        <li>IANA timezone, and the daylight-saving fold when one applies</li>
+        <li>Place label and the birth-place coordinates you selected (latitude and longitude)</li>
         <li>Optional elevation and reference time</li>
       </ul>
-      <p>Device location is requested only if you tap "Use this device's location" to prefill the birth place field; it is not read automatically, not stored on our servers, and not used for tracking. The app does not ask for contacts, photos, or tracking permission.</p>
+      <p>The server uses those fields only to compute the response. The application code does not write them to a database, a user account, or a chart history. The request log records the URL path, HTTP method, status code, and how long the request took. It does not record the birth date, birth time, place label, or coordinates. An IP address may be held in memory for a short time so the server can refuse too many requests from the same address. That address is not used to build an advertising or behavioral profile, and it is not written to a database by this application.</p>
+      <p><strong>Optional device location:</strong> The phone's location is read only if you tap "Use this device's location" to prefill the birth-place field. It is not read in the background, not stored on our servers, and not used for tracking. Offline 6-digit India PIN and city lookup works without location permission. The app does not request contacts, photos, or App Tracking Transparency permission.</p>
     </section>
 
     <section class="card">
-      <h2>Storage</h2>
-      <p>Recent charts are stored only on this device and can be cleared from Settings. Chart requests are not written to an application database. The service may keep an IP address in memory for a short rate-limit window. It does not build an advertising profile from that address.</p>
+      <h2>On-device storage</h2>
+      <p>Recent charts, language preference, and cached readings stay on your device. You can delete one chart or use Clear All on the History tab. Clearing the app's data removes them from that device.</p>
+    </section>
+
+    <section class="card">
+      <h2>Optional AI Deep Chart Audit</h2>
+      <p>This audit runs only if you tap Generate. The app then sends an anonymized chart summary to our server, and the server sends that summary to OpenAI so OpenAI can write the reading. OpenAI is a third-party processor for that request.</p>
+      <p>The summary includes calculated placements (ascendant, planetary signs and houses, nakshatra, yogas), the active dasha including that dasha's start and end labels, the life-domain focus you chose, the reading language, and whether you marked the birth time as exact or approximate. Before the OpenAI call, the server removes your name and an internal chart fingerprint. The request does not include your name, birth date, birth time, or coordinates.</p>
+      <p>The server code and configuration do not set an OpenAI <code>store</code> flag, a zero-data-retention header, or any other retention option. This policy does not state how long OpenAI keeps that text after receiving it, because the app does not configure that.</p>
+      <p>Our server does not write the AI request to a database. It may keep the finished reading in memory so the same chart can be returned again without another OpenAI call. That cache is not an account and is discarded when the server process restarts. AI logs record the model name, language, token counts, and whether the cache was used. They do not record the chart summary, your name, birth date, birth time, or coordinates.</p>
     </section>
 
     <section class="card">
       <h2>Purchases</h2>
-      <p>The optional annual subscription and the lifetime pass are processed by Apple. Vedic Kundli does not receive your card number. You can restore either purchase from the purchase screen or from Settings.</p>
+      <p>Optional purchases are processed by Apple with StoreKit 2: Vedic Precision Pro Annual (auto-renewable, 1 year), Pro Weekly (auto-renewable, 1 week), Lifetime Precision Pass (one-time), and Deep Life PDF Report (one report export). Either subscription may include an introductory offer, such as a free trial, when Apple offers that offer to the Apple ID. The purchase screen states the offer, price, length, and renewal that Apple returns for the plan you select, before you confirm. Vedic Kundli does not receive your payment card number. There are no ads.</p>
+      <p>Restore Purchases restores Pro Annual, Pro Weekly, and the Lifetime Precision Pass. A single-report credit is delivered when you buy it and is not restored after you reinstall the app.</p>
     </section>
 
     <section class="card">
-      <h2>Sharing and tracking</h2>
-      <p>The app does not sell data, show ads, or use tracking SDKs. No account or login is offered, so Apple's in-app account deletion requirement does not apply. Readings are for personal reflection and entertainment. They are not medical, legal, financial, or professional advice.</p>
+      <h2>Tracking</h2>
+      <p>Vedic Kundli does not sell personal data, show ads, or embed third-party tracking SDKs. It does not track you across other companies' apps or websites. Because there is no account or login, Apple's in-app account deletion requirement does not apply. Readings are for personal reflection and entertainment. They are not medical, legal, financial, or professional advice.</p>
     </section>
 
     <section class="card">
