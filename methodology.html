@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vedic Kundli Methodology</title>
+  <link rel="canonical" href="https://nerdyaiwizard.github.io/vedic-kundali-appstore-site/methodology.html">
+  <meta name="description" content="Astronomical and Vedic calculation methodology for Vedic Kundli — JPL DE440 ephemeris, PyERFA, ICRC Lahiri ayanamsa, Vimshottari dasha, and Ashtakoota Milan.">
   <style>
     :root {
       color-scheme: light;
@@ -39,6 +41,7 @@
     .card { margin-top: 18px; }
     h1, h2 { line-height: 1.1; margin-top: 0; }
     h1 { margin-bottom: 10px; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.04em; }
+    h2 { margin-bottom: 10px; font-size: 1.2rem; }
     p, li { line-height: 1.65; }
     p { margin: 0 0 12px; }
     ul { margin: 12px 0 0 20px; padding: 0; }
@@ -57,38 +60,38 @@
     <section class="hero">
       <div class="eyebrow">Methodology</div>
       <h1>How the chart is calculated.</h1>
-      <p>Last updated: November 24, 2026</p>
-      <p>Vedic Kundli uses a hosted Python backend with deterministic astronomy and Vedic chart settings. The app is designed to make the calculation path traceable instead of opaque.</p>
+      <p class="muted">Last updated: December 14, 2026</p>
+      <p>Vedic Kundli uses a stateless Python backend with deterministic astronomy and transparent sidereal Vedic chart settings so every calculation path is traceable and reproducible.</p>
     </section>
 
     <section class="card">
       <h2>Calculation stack</h2>
       <ul>
-        <li>Skyfield with the JPL DE440 ephemeris for apparent geocentric planetary positions. Elevation is stored with the place but is not applied to the positions or the ascendant.</li>
-        <li>PyERFA for Earth orientation and precession-related formulas</li>
-        <li>Python <code>zoneinfo</code> for timezone and DST rules. Birth time is civil wall-clock time in the IANA zone, not local mean time.</li>
-        <li>ICRC Lahiri ayanamsa: 23.853222 degrees at J2000 plus IAU 2006 general precession in longitude. This zero point is about 14 arcseconds from the Swiss Ephemeris Lahiri value.</li>
-        <li>Mean lunar node with Ketu exactly opposite Rahu</li>
-        <li>Whole-sign houses. The ascendant is the ecliptic point rising on the eastern horizon, including latitudes where the raw trigonometric result is the descendant.</li>
-        <li>Vimshottari mahadasha and antardasha. Yogas, doshas, and panchang are not calculated.</li>
+        <li>Skyfield with the public JPL DE440 ephemeris for apparent geocentric planetary positions. Elevation is stored with the place but is not applied to planetary positions or the ascendant. Vedic Kundli is not affiliated with or endorsed by NASA or JPL.</li>
+        <li>PyERFA for Earth orientation, nutation, and IAU 2006 precession formulas.</li>
+        <li>Python <code>zoneinfo</code> for historical IANA timezone and DST rules. Birth time is treated as civil wall-clock time in the selected zone, not local mean time.</li>
+        <li>ICRC Lahiri (Chitrapaksha) ayanamsa: 23.853222 degrees at J2000 plus IAU 2006 general precession in longitude.</li>
+        <li>Mean lunar node with Ketu positioned exactly opposite Rahu (180 degrees).</li>
+        <li>Whole-sign houses anchored to the eastern horizon ascendant (Lagna).</li>
+        <li>Vimshottari 120-year mahadasha and antardasha chronology from the Moon's sidereal nakshatra degree, plus Daily Panchang (tithi, nakshatra, yoga, karana, sunrise, sunset, Rahu Kaal, and Abhijit Muhurat) and Ashtakoota 36-point Kundali Milan compatibility.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>Input rules</h2>
       <ul>
-        <li>Birth dates must use <code>DD/MM/YYYY</code></li>
+        <li>Birth dates use <code>DD/MM/YYYY</code></li>
         <li>Birth time is a local wall-clock time</li>
         <li>An IANA timezone is required</li>
         <li>Backward DST transitions use the <code>fold</code> value</li>
-        <li>Different calculators may disagree if they use a different ayanamsa, node model, house model, or timezone source</li>
+        <li>Different calculators may differ slightly if they use another ayanamsa zero point, true vs. mean node, house system, or timezone database</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>Interpretation limits</h2>
-      <p>The app provides educational and cultural interpretation only. It does not make guaranteed claims about health, money, law, relationships, or destiny.</p>
-      <p>Results remain sensitive to exact birth time, timezone accuracy, and coordinates.</p>
+      <p>Chart readings are a sidereal reference for personal reflection and entertainment. They do not predict the future and are not medical, legal, financial, or professional advice. They do not make guaranteed claims about health, wealth, relationships, or destiny.</p>
+      <p>Chart outputs remain sensitive to exact birth time, historical timezone accuracy, and coordinates.</p>
     </section>
   </main>
 </body>
